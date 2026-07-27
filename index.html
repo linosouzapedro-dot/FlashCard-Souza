@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcard de Futebol: Mito ou Verdade</title>
+    <style>
+        :root {
+            --cor-fundo: #e8f5e9;
+            --cor-gramado: #2e7d32;
+            --cor-mito: #d32f2f;
+            --cor-verdade: #388e3c;
+            --texto-claro: #ffffff;
+            --texto-escuro: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cor-fundo);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .instrucao {
+            color: var(--cor-gramado);
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Estrutura de animação do Flashcard */
+        .flashcard-container {
+            background-color: transparent;
+            width: 340px;
+            height: 520px; /* Aumentado ligeiramente para caber as duas imagens confortavelmente */
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-radius: 16px;
+        }
+
+        /* Vira o card */
+        .flashcard-container:hover .flashcard-inner,
+        .flashcard-container.active .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        /* Design global dos containers de imagem */
+        .imagem-container {
+            width: 100%;
+            height: 180px;
+            background-color: #f5f5f5;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .imagem-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- DESIGN DA FRENTE (MITO) --- */
+        .card-front {
+            background-color: #ffffff;
+            border: 4px solid var(--cor-mito);
+            color: var(--texto-escuro);
+        }
+
+        .badge-mito {
+            background-color: var(--cor-mito);
+            color: var(--texto-claro);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .texto-frente {
+            font-size: 1.2rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #1a1a1a;
+            margin: 10px 0;
+        }
+
+        /* --- DESIGN DO VERSO (VERDADE) --- */
+        .card-back {
+            background-color: #ffffff;
+            border: 4px solid var(--cor-verdade);
+            color: var(--texto-escuro);
+            transform: rotateY(180deg);
+        }
+
+        .badge-verdade {
+            background-color: var(--cor-verdade);
+            color: var(--texto-claro);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .texto-verso {
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: left;
+            width: 100%;
+        }
+
+        .texto-verso strong {
+            color: var(--cor-verdade);
+            font-size: 1.15rem;
+            display: block;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .texto-verso ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+
+        .rodape-card {
+            font-size: 0.8rem;
+            color: #777;
+            border-top: 1px solid #eee;
+            width: 100%;
+            padding-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instrucao">Passe o mouse ou toque no cartão para virar</div>
+
+    <!-- Container do Flashcard -->
+    <div class="flashcard-container" onclick="this.classList.toggle('active');">
+        <div class="flashcard-inner">
+            
+            <!-- FRENTE DO CARD (MITO) -->
+            <div class="card-face card-front">
+                <span class="badge-mito">Mito Comum ⚽</span>
+                
+                <div class="imagem-container">
+                    <!-- Imagem da Frente: Lance de Jogo -->
+                    <img src="foto.jpg" alt="Partida de futebol em andamento">
+                </div>
+                
+                <p class="texto-frente">
+                    "Toda bola que bate na mão ou no braço de um jogador dentro da área é sempre pênalti."
+                </p>
+                
+                <div class="rodape-card">Clique para ver a regra real</div>
+            </div>
+            
+            <!-- VERSO DO CARD (VERDADE) -->
+            <div class="card-face card-back">
+                <span class="badge-verdade">A Verdade ⚖️</span>
+                
+                <div class="imagem-container">
+                    <!-- Imagem do Verso: Bola e linha de campo (Simbolizando a regra correta) -->
+                    <img src="foto2.jpg" alt="Bola de futebol na linha do gramado">
+                </div>
+                
+                <div class="texto-verso">
+                    <strong>Nem todo toque é infração!</strong>
+                    A regra oficial da IFAB diz que não é penalidade se:
+                    <ul>
+                        <li>O braço estiver em posição natural.</li>
+                        <li>For desvio vindo do próprio corpo.</li>
+                        <li>O braço for apoio para queda.</li>
+                    </ul>
+                </div>
+                
+                <div class="rodape-card">Regra 12 - Faltas e Incorreções</div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
